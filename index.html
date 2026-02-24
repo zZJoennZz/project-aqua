@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro Pool Chemical, Inc. | #1 Pool Service in Tarrant County</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'metro-blue': '#2196F3',
+              'metro-navy': '#26327A',
+              'metro-yellow': '#F3E721',
+              'metro-white': '#FFF',
+            },
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .wave-animation {
+        animation: wave 3s ease-in-out infinite;
+      }
+      @keyframes wave {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .float-animation {
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(2deg);
+        }
+      }
+      .bubble {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: rise 8s infinite ease-in;
+      }
+      @keyframes rise {
+        0% {
+          bottom: -100px;
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(100px);
+        }
+        100% {
+          bottom: 100vh;
+          transform: translateX(-200px);
+          opacity: 0;
+        }
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #2196f3 0%, #26327a 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(33, 150, 243, 0.2);
+      }
+      .area-card {
+        transition: all 0.3s ease;
+      }
+      .area-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(33, 150, 243, 0.15);
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #f3e721;
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .payment-btn {
+        background: linear-gradient(135deg, #f3e721 0%, #ffd700 100%);
+        transition: all 0.3s ease;
+      }
+      .payment-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(243, 231, 33, 0.4);
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased bg-gray-50 overflow-x-hidden">
+    <!-- Top Bar -->
+    <div class="bg-metro-navy text-white py-2 px-4 text-sm">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-metro-yellow"></i>
+            Mon-Fri (8:00 am - 2:00 PM)
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline">Give us a call today!</span>
+          <a href="tel:817-232-8400" class="font-bold text-metro-yellow hover:text-white transition-colors flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            (817) 232-8400
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
+            <div
+              class="relative w-12 h-12 bg-metro-navy rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300"
+            >
+              <span class="text-white font-bold text-2xl">M</span>
+              <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-metro-yellow rounded-full"></div>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-metro-navy font-bold text-xl leading-none">METRO POOL</span>
+              <span class="text-metro-blue font-semibold text-sm tracking-wider">CHEMICAL</span>
+            </div>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex items-center space-x-6">
+            <a href="#" class="nav-link text-metro-navy font-medium hover:text-metro-blue transition-colors">Home</a>
+            <a href="#" class="nav-link text-gray-600 font-medium hover:text-metro-blue transition-colors">About Us</a>
+            <a href="#" class="nav-link text-gray-600 font-medium hover:text-metro-blue transition-colors">Pricing</a>
+            <a href="#" class="nav-link text-gray-600 font-medium hover:text-metro-blue transition-colors">Testimonials</a>
+            <a href="#" class="nav-link text-gray-600 font-medium hover:text-metro-blue transition-colors">FAQ</a>
+            <a href="#" class="nav-link text-gray-600 font-medium hover:text-metro-blue transition-colors">Contact Us</a>
+            <a href="#" class="nav-link text-metro-blue font-medium hover:text-metro-navy transition-colors flex items-center gap-1">
+              <i data-lucide="gift" class="w-4 h-4"></i>
+              Referral Program
+            </a>
+            <button class="payment-btn text-metro-navy px-5 py-2 rounded-full font-bold text-sm flex items-center gap-2">
+              <i data-lucide="credit-card" class="w-4 h-4"></i>
+              Make a Payment
+            </button>
+            <button
+              class="bg-metro-blue text-white px-5 py-2 rounded-full font-bold hover:bg-metro-navy transition-all duration-300 transform hover:scale-105 shadow-lg text-sm"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="lg:hidden flex items-center">
+            <button onclick="toggleMobileMenu()" class="text-metro-navy hover:text-metro-blue focus:outline-none">
+              <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a href="#" class="block px-3 py-2 text-metro-navy font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors">Home</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors">About Us</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors">Pricing</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors">
+            Testimonials
+          </a>
+          <a href="#" class="block px-3 py-2 text-gray-600 font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors">FAQ</a>
+          <a href="#" class="block px-3 py-2 text-gray-600 font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors">
+            Contact Us
+          </a>
+          <a
+            href="#"
+            class="block px-3 py-2 text-metro-blue font-medium hover:bg-metro-blue hover:text-white rounded-md transition-colors flex items-center gap-2"
+          >
+            <i data-lucide="gift" class="w-4 h-4"></i>
+            Referral Program
+          </a>
+          <a
+            href="#"
+            class="block px-3 py-2 text-metro-navy font-bold bg-metro-yellow hover:bg-yellow-400 rounded-md transition-colors flex items-center gap-2"
+          >
+            <i data-lucide="credit-card" class="w-4 h-4"></i>
+            Make a Payment
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-metro-blue to-metro-navy overflow-hidden min-h-[600px] flex items-center">
+      <!-- Animated Bubbles -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="bubble w-4 h-4 left-10" style="animation-delay: 0s"></div>
+        <div class="bubble w-6 h-6 left-20" style="animation-delay: 1s"></div>
+        <div class="bubble w-3 h-3 left-30" style="animation-delay: 2s"></div>
+        <div class="bubble w-5 h-5 left-40" style="animation-delay: 3s"></div>
+        <div class="bubble w-4 h-4 left-60" style="animation-delay: 4s"></div>
+        <div class="bubble w-6 h-6 left-80" style="animation-delay: 5s"></div>
+        <div class="bubble w-3 h-3 left-90" style="animation-delay: 6s"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="text-white space-y-6 animate-fade-in">
+            <div class="inline-block bg-metro-yellow text-metro-navy px-4 py-1 rounded-full text-sm font-bold mb-2">
+              Serving North Texas Since 1980
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+              The #1 Pool Chemical Company in
+              <span class="text-metro-yellow">Tarrant County!</span>
+            </h1>
+            <p class="text-xl text-blue-100 leading-relaxed">
+              Keep your pool sanitary and sparkling blue without ever buying, storing, or adding chemicals again. Professional service you can trust.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+              <button
+                class="bg-metro-yellow text-metro-navy px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-metro-navy transition-all duration-300 transform hover:scale-105 shadow-2xl flex items-center justify-center gap-2"
+              >
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                Schedule Service
+              </button>
+              <button
+                class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-metro-navy transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                Watch Video
+              </button>
+            </div>
+            <div class="flex items-center gap-6 pt-6 text-sm">
+              <div class="flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5 text-metro-yellow"></i>
+                <span>Licensed & Insured</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="award" class="w-5 h-5 text-metro-yellow"></i>
+                <span>40+ Years Experience</span>
+              </div>
+            </div>
+          </div>
+          <div class="relative hidden md:block">
+            <div class="absolute inset-0 bg-metro-yellow rounded-full opacity-20 blur-3xl animate-pulse"></div>
+            <img
+              src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=800&h=600&fit=crop"
+              alt="Happy woman enjoying clean swimming pool"
+              class="relative rounded-2xl shadow-2xl float-animation object-cover w-full h-[500px]"
+            />
+            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-bounce">
+              <div class="bg-green-100 p-2 rounded-full">
+                <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-600">Water Quality</p>
+                <p class="font-bold text-metro-navy">Crystal Clear</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+            fill="white"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Announcement Banner -->
+    <section class="bg-metro-yellow py-4 px-4">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <i data-lucide="sparkles" class="w-6 h-6 text-metro-navy"></i>
+          <span class="text-metro-navy font-bold text-lg">Full Service Option Coming Soon!</span>
+          <span class="text-metro-navy hidden md:inline">— Currently offering Chemicals Only Service</span>
+        </div>
+        <button class="bg-metro-navy text-white px-6 py-2 rounded-full font-semibold hover:bg-metro-blue transition-colors flex items-center gap-2">
+          Get Notified
+          <i data-lucide="bell" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="relative">
+            <div class="absolute -top-4 -left-4 w-24 h-24 bg-metro-yellow rounded-full opacity-50"></div>
+            <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-metro-blue rounded-full opacity-20"></div>
+            <img
+              src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=600&h=400&fit=crop"
+              alt="Pool maintenance professional"
+              class="relative rounded-2xl shadow-2xl w-full object-cover h-[400px]"
+            />
+            <div
+              class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm p-6 rounded-xl shadow-xl text-center"
+            >
+              <p class="text-4xl font-bold text-metro-navy">1.5M+</p>
+              <p class="text-sm text-gray-600">Service Calls</p>
+            </div>
+          </div>
+          <div class="space-y-6">
+            <h2 class="text-4xl font-bold text-metro-navy">
+              Welcome to
+              <span class="gradient-text">Metro Pool Chemical</span>
+            </h2>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              Metro Pool Chemical has been family owned and operated in the Dallas/Fort Worth area since 1980, and we have sister companies throughout
+              the United States.
+            </p>
+            <p class="text-gray-600 text-lg leading-relaxed">
+              For over 40 years, our customers have come to rely on the expertise and reliability that come with nearly
+              <strong>1.5 MILLION service calls</strong>
+              to our credit. We handle over
+              <strong>500 service calls per day!</strong>
+            </p>
+            <p class="text-gray-600 text-lg leading-relaxed">We would like to offer this level of experience, professionalism, and quality to you!</p>
+            <button
+              class="bg-metro-blue text-white px-8 py-3 rounded-full font-semibold hover:bg-metro-navy transition-all duration-300 transform hover:translate-x-2 flex items-center gap-2 group"
+            >
+              Learn More
+              <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-metro-blue font-semibold tracking-wider uppercase">Our Services</span>
+          <h2 class="text-4xl font-bold text-metro-navy mt-2">Comprehensive Pool Care</h2>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Our comprehensive approach to your pool's water chemistry includes everything you need for a sparkling blue pool.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Service Card 1 -->
+          <div class="service-card bg-white p-8 rounded-2xl shadow-lg transition-all duration-300 border-b-4 border-metro-blue">
+            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+              <i data-lucide="flask-conical" class="w-8 h-8 text-metro-blue"></i>
+            </div>
+            <h3 class="text-xl font-bold text-metro-navy mb-3">Weekly Water Testing</h3>
+            <p class="text-gray-600">
+              Professional water testing and conditioning performed by our trained service personnel to maintain perfect chemical balance.
+            </p>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="service-card bg-white p-8 rounded-2xl shadow-lg transition-all duration-300 border-b-4 border-metro-yellow">
+            <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6">
+              <i data-lucide="eye" class="w-8 h-8 text-metro-yellow"></i>
+            </div>
+            <h3 class="text-xl font-bold text-metro-navy mb-3">Eye Irritation Prevention</h3>
+            <p class="text-gray-600">
+              Specialized treatment protocols to prevent eye irritation and ensure comfortable swimming for your family and guests.
+            </p>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="service-card bg-white p-8 rounded-2xl shadow-lg transition-all duration-300 border-b-4 border-metro-navy">
+            <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
+              <i data-lucide="shield" class="w-8 h-8 text-metro-navy"></i>
+            </div>
+            <h3 class="text-xl font-bold text-metro-navy mb-3">Isocyanuric Acid</h3>
+            <p class="text-gray-600">Includes 20lbs of Isocyanuric acid per year to stabilize chlorine levels and protect against UV degradation.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <div class="inline-flex items-center gap-2 bg-metro-navy text-white px-6 py-3 rounded-full">
+            <i data-lucide="info" class="w-5 h-5 text-metro-yellow"></i>
+            <span>All services performed by trained and licensed service personnel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas We Serve Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-metro-blue font-semibold tracking-wider uppercase">Service Coverage</span>
+          <h2 class="text-4xl font-bold text-metro-navy mt-2">Areas We Serve</h2>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Metro Pool Chemical serves all of
+            <strong>Tarrant County</strong>
+            and portions of the southern part of
+            <strong>Denton County</strong>
+            . Some of the major cities we service are listed below.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Fort Worth -->
+          <div class="area-card bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl border border-blue-100 relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-metro-blue opacity-10 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-150"
+            ></div>
+            <div class="flex items-start gap-4 relative z-10">
+              <div class="w-12 h-12 bg-metro-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-metro-navy mb-2">Fort Worth</h3>
+                <p class="text-gray-600 text-sm">Complete coverage throughout the Fort Worth metroplex and surrounding neighborhoods.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arlington/Mansfield -->
+          <div class="area-card bg-gradient-to-br from-yellow-50 to-white p-6 rounded-2xl border border-yellow-100 relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-metro-yellow opacity-20 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-150"
+            ></div>
+            <div class="flex items-start gap-4 relative z-10">
+              <div class="w-12 h-12 bg-metro-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="home" class="w-6 h-6 text-metro-navy"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-metro-navy mb-2">Arlington/Mansfield</h3>
+                <p class="text-gray-600 text-sm">Serving the Arlington and Mansfield communities with reliable weekly pool service.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- HEB/Mid-Cities -->
+          <div class="area-card bg-gradient-to-br from-indigo-50 to-white p-6 rounded-2xl border border-indigo-100 relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-metro-navy opacity-10 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-150"
+            ></div>
+            <div class="flex items-start gap-4 relative z-10">
+              <div class="w-12 h-12 bg-metro-navy rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="map-pin" class="w-6 h-6 text-metro-yellow"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-metro-navy mb-2">HEB/Mid-Cities</h3>
+                <p class="text-gray-600 text-sm">Hurst, Euless, Bedford and the entire Mid-Cities area covered by our expert team.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grapevine/Colleyville -->
+          <div class="area-card bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl border border-blue-100 relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-metro-blue opacity-10 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-150"
+            ></div>
+            <div class="flex items-start gap-4 relative z-10">
+              <div class="w-12 h-12 bg-metro-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="grape" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-metro-navy mb-2">Grapevine/Colleyville</h3>
+                <p class="text-gray-600 text-sm">Premium pool service for Grapevine, Colleyville and surrounding upscale communities.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keller/Watauga -->
+          <div class="area-card bg-gradient-to-br from-yellow-50 to-white p-6 rounded-2xl border border-yellow-100 relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-metro-yellow opacity-20 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-150"
+            ></div>
+            <div class="flex items-start gap-4 relative z-10">
+              <div class="w-12 h-12 bg-metro-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="tree-pine" class="w-6 h-6 text-metro-navy"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-metro-navy mb-2">Keller/Watauga</h3>
+                <p class="text-gray-600 text-sm">Keller, Watauga and North Fort Worth areas serviced by our dedicated technicians.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Southlake/Trophy Club -->
+          <div class="area-card bg-gradient-to-br from-indigo-50 to-white p-6 rounded-2xl border border-indigo-100 relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-metro-navy opacity-10 rounded-full -mr-8 -mt-8 transition-transform group-hover:scale-150"
+            ></div>
+            <div class="flex items-start gap-4 relative z-10">
+              <div class="w-12 h-12 bg-metro-navy rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="trophy" class="w-6 h-6 text-metro-yellow"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-metro-navy mb-2">Southlake/Trophy Club</h3>
+                <p class="text-gray-600 text-sm">Expert chemical service for Southlake, Trophy Club and southern Denton County.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <p class="text-gray-600 mb-4">Not sure if we service your area?</p>
+          <button
+            class="bg-metro-blue text-white px-8 py-3 rounded-full font-semibold hover:bg-metro-navy transition-all duration-300 inline-flex items-center gap-2"
+          >
+            <i data-lucide="help-circle" class="w-5 h-5"></i>
+            Contact Us to Verify
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="space-y-8">
+            <div>
+              <span class="text-metro-blue font-semibold tracking-wider uppercase">Why Choose Us</span>
+              <h2 class="text-4xl font-bold text-metro-navy mt-2">The Largest Pool Service in North Texas</h2>
+            </div>
+
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-metro-yellow rounded-xl flex items-center justify-center">
+                  <i data-lucide="users" class="w-6 h-6 text-metro-navy"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-metro-navy mb-1">Highly-Trained Staff</h3>
+                  <p class="text-gray-600">
+                    Our staff comprises an outstanding crew with over 150 years combined experience. Fully licensed and annually certified to meet
+                    federal and state standards.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-metro-blue rounded-xl flex items-center justify-center">
+                  <i data-lucide="wrench" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-metro-navy mb-1">Quality Equipment</h3>
+                  <p class="text-gray-600">We stay up-to-date and use only the highest grade quality of pool chemical supplies for our customers.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 bg-metro-navy rounded-xl flex items-center justify-center">
+                  <i data-lucide="clock" class="w-6 h-6 text-metro-yellow"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-metro-navy mb-1">Reliable Service</h3>
+                  <p class="text-gray-600">
+                    Over 500 service calls per day. We know that once you experience how easy it is to have a sparkling blue pool, you'll wish you
+                    signed up long ago.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-4 mt-8">
+                <img
+                  src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?w=300&h=400&fit=crop"
+                  class="rounded-2xl shadow-lg w-full h-48 object-cover"
+                  alt="Clean pool"
+                />
+                <div class="bg-metro-blue rounded-2xl p-6 text-white text-center">
+                  <p class="text-3xl font-bold">500+</p>
+                  <p class="text-sm opacity-90">Daily Service Calls</p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="bg-metro-yellow rounded-2xl p-6 text-metro-navy text-center">
+                  <p class="text-3xl font-bold">40+</p>
+                  <p class="text-sm font-semibold">Years Experience</p>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=300&h=400&fit=crop"
+                  class="rounded-2xl shadow-lg w-full h-48 object-cover"
+                  alt="Pool service"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Area Map Section -->
+    <section class="py-20 bg-metro-navy text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 50 Q 25 30 50 50 T 100 50 V 100 H 0 Z" fill="white" />
+        </svg>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <i data-lucide="map" class="w-16 h-16 text-metro-yellow mx-auto mb-6"></i>
+        <h2 class="text-4xl font-bold mb-4">Serving Your Community</h2>
+        <p class="text-xl text-blue-200 mb-8">Tarrant County and portions of Southern Denton County</p>
+        <div class="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto mb-8">
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">Fort Worth</span>
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">Arlington</span>
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">Mansfield</span>
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">HEB</span>
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">Grapevine</span>
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">Keller</span>
+          <span class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 text-sm">Southlake</span>
+        </div>
+        <div
+          class="inline-block bg-metro-yellow text-metro-navy px-8 py-4 rounded-full border-2 border-metro-yellow font-bold text-lg hover:bg-white hover:border-white transition-all cursor-pointer"
+        >
+          Since 1980
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-metro-blue to-metro-navy text-white">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready for a Sparkling Blue Pool?</h2>
+        <p class="text-xl text-blue-100 mb-8">Join thousands of satisfied customers in North Texas. Never worry about pool chemicals again!</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button
+            class="bg-metro-yellow text-metro-navy px-8 py-4 rounded-full font-bold text-lg hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-xl"
+          >
+            Get Free Quote
+          </button>
+          <a
+            href="tel:817-232-8400"
+            class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-metro-navy transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            (817) 232-8400
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-metro-blue rounded-lg flex items-center justify-center">
+                <span class="text-white font-bold">M</span>
+              </div>
+              <div>
+                <p class="text-white font-bold">METRO POOL</p>
+                <p class="text-metro-blue text-sm">CHEMICAL</p>
+              </div>
+            </div>
+            <p class="text-sm">Family owned and operated since 1980. The largest pool service in North Texas.</p>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Home</a></li>
+              <li><a href="#" class="hover:text-metro-blue transition-colors">About Us</a></li>
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Pricing</a></li>
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Testimonials</a></li>
+              <li>
+                <a href="#" class="hover:text-metro-blue transition-colors flex items-center gap-1">
+                  <i data-lucide="gift" class="w-3 h-3"></i>
+                  Referral Program
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4">Services</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Chemical Service</a></li>
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Water Testing</a></li>
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Full Service (Coming Soon)</a></li>
+              <li><a href="#" class="hover:text-metro-blue transition-colors">Service Areas</a></li>
+              <li>
+                <a href="#" class="hover:text-metro-blue transition-colors flex items-center gap-1">
+                  <i data-lucide="credit-card" class="w-3 h-3"></i>
+                  Make a Payment
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-bold mb-4">Contact</h4>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-metro-yellow"></i>
+                (817) 232-8400
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-metro-yellow"></i>
+                Mon-Fri: 8am - 2pm
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-metro-yellow"></i>
+                Tarrant County, TX
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-sm">
+          <p>&copy; 2026 Metro Pool Chemical, Inc. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Mobile menu toggle
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+      }
+
+      // Smooth scroll animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px',
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observe all cards and sections
+      document.querySelectorAll('.service-card, .area-card, section > div').forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'all 0.6s ease-out';
+        observer.observe(el);
+      });
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+          nav.classList.add('shadow-xl');
+        } else {
+          nav.classList.remove('shadow-xl');
+        }
+      });
+    </script>
+  </body>
+</html>
